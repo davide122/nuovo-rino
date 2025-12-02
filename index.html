@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Il Vostro Veglione - Hotel dei Pini</title>
+  <meta name="description" content="Ogni domenica: veglione con Rino Ciofalo in Sala Evergreen. Eleganza, cena inclusa e musica dal vivo. Prenota ora." />
+  <meta name="theme-color" content="#0b0b0d" />
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --panel:#111217;
+      --panel2:#0f1014;
+      --text:#f2f3f5;
+      --muted:#b9bcc6;
+      --line:rgba(255,255,255,.10);
+      --accent:#ff7a00;
+      --accent2:#ff9a3d;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+      --r: 18px;
+      --r2: 14px;
+      --max: 1180px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 20% 10%, rgba(255,122,0,.10), transparent 55%),
+        radial-gradient(900px 600px at 85% 35%, rgba(255,154,61,.08), transparent 58%),
+        radial-gradient(900px 600px at 50% 120%, rgba(255,122,0,.06), transparent 55%),
+        linear-gradient(180deg, #070709 0%, var(--bg) 55%, #070709 100%);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    strong{ color:#fff; }
+
+    .wrap{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; padding: 22px 0 90px; }
+
+    /* Top notice */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,11,13,.86), rgba(11,11,13,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 0;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,.18);
+      font-size:14px;
+      color: var(--muted);
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(255,122,0,.16);
+    }
+
+    .top-actions{ display:flex; align-items:center; gap:10px; }
+
+    /* Buttons */
+    .btn{
+      border:0;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:800;
+      letter-spacing:.4px;
+      border-radius:999px;
+      padding: 14px 18px;
+      transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn-primary{
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      color: #0b0b0d;
+      box-shadow: 0 18px 40px rgba(255,122,0,.18);
+    }
+    .btn-primary:hover{ filter: brightness(1.05); box-shadow: 0 22px 55px rgba(255,122,0,.22); }
+    .btn-ghost{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      color: var(--text);
+    }
+    .btn-ghost:hover{ filter: brightness(1.08); }
+
+    /* Hero */
+    .hero{
+      margin-top:18px;
+      border-radius: calc(var(--r) + 8px);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(1000px 500px at 20% 0%, rgba(255,122,0,.16), transparent 60%),
+        radial-gradient(900px 450px at 85% 25%, rgba(255,154,61,.12), transparent 55%),
+        linear-gradient(135deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.02) 35%, rgba(255,255,255,.01) 100%),
+        url('https://images.unsplash.com/photo-1520975693411-bd2ad9f47c25?auto=format&fit=crop&w=2200&q=70') center/cover no-repeat;
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.35) 100%);
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      padding: clamp(26px, 4vw, 56px);
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items:center;
+      min-height: 440px;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.5px;
+      color: rgba(255,255,255,.92);
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.28);
+      width:fit-content;
+      margin-bottom: 18px;
+    }
+    .kicker svg{ opacity:.95; }
+
+    h1{
+      margin:0;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.6px;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .hero p{
+      margin: 14px 0 22px;
+      color: rgba(255,255,255,.86);
+      font-size: 18px;
+      max-width: 62ch;
+    }
+
+    .hero-cta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 8px;
+    }
+
+    .hero-card{
+      background: rgba(10,10,12,.55);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--r);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card .row{
+      display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight:800;
+      font-size: 13px;
+      background: rgba(255,122,0,.16);
+      border: 1px solid rgba(255,122,0,.30);
+      color: #ffd6b3;
+    }
+    .price{
+      font-size: 34px;
+      font-weight: 950;
+      letter-spacing: -.6px;
+      color: #fff;
+      margin:0;
+    }
+    .price small{
+      display:block;
+      color: rgba(255,255,255,.75);
+      font-weight:700;
+      font-size: 14px;
+      letter-spacing:.2px;
+      margin-top: 4px;
+    }
+    .list{
+      display:grid;
+      gap:10px;
+      margin:0;
+      padding:0;
+      list-style:none;
+      color: rgba(255,255,255,.86);
+      font-weight:650;
+      font-size: 14px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      line-height:1.3;
+    }
+    .check{
+      width:20px; height:20px; flex:0 0 auto;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,122,0,.25), rgba(255,154,61,.15));
+      border:1px solid rgba(255,122,0,.30);
+      display:grid; place-items:center;
+      margin-top:1px;
+    }
+    .check svg{ width:13px; height:13px; }
+
+    /* Sections */
+    .section{
+      margin-top: 22px;
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      background:
+        radial-gradient(800px 380px at 10% 10%, rgba(255,122,0,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: 0 14px 40px rgba(0,0,0,.32);
+      padding: clamp(18px, 3vw, 40px);
+    }
+
+    .section h2{
+      margin:0 0 12px;
+      font-size: clamp(24px, 2.6vw, 34px);
+      letter-spacing: -.4px;
+      line-height: 1.1;
+    }
+
+    .section .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 90ch;
+    }
+
+    .divider{
+      height:1px;
+      background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,122,0,.30), rgba(255,255,255,.06));
+      margin: 18px 0 22px;
+      border-radius: 999px;
+    }
+
+    /* Quote block */
+    .quote{
+      border-radius: var(--r2);
+      padding: 18px 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+      position:relative;
+      overflow:hidden;
+    }
+    .quote::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 160px at 20% 0%, rgba(255,122,0,.14), transparent 60%);
+      pointer-events:none;
+    }
+    .quote p{
+      position:relative;
+      margin:0;
+      font-size: 17px;
+      color: rgba(255,255,255,.90);
+      line-height:1.6;
+    }
+
+    /* Experience grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .card{
+      grid-column: span 6;
+      border-radius: var(--r2);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      min-height: 140px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      right:-60px; top:-60px;
+      width:160px; height:160px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,122,0,.22), transparent 58%);
+      transform: rotate(18deg);
+      pointer-events:none;
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size: 18px;
+      letter-spacing: -.2px;
+    }
+    .card p{
+      margin:0;
+      color: rgba(255,255,255,.82);
+      line-height:1.55;
+      font-size: 15px;
+    }
+    .icon{
+      width:34px; height:34px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255,122,0,.22), rgba(255,154,61,.10));
+      border:1px solid rgba(255,122,0,.28);
+      display:grid;
+      place-items:center;
+      margin-bottom: 12px;
+    }
+
+    /* Video block */
+    .video{
+      margin-top: 22px;
+      border-radius: calc(var(--r) + 6px);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      background: rgba(0,0,0,.20);
+      box-shadow: var(--shadow2);
+    }
+    .video-head{
+      padding: 14px 16px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      flex-wrap:wrap;
+    }
+    .video-head .hint{
+      color: var(--muted);
+      font-size: 14px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .video-body{
+      aspect-ratio: 16 / 9;
+      background:#000;
+      display:grid;
+      place-items:center;
+    }
+    .video-body iframe,
+    .video-body video{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+    .video-placeholder{
+      padding: 26px;
+      text-align:center;
+      color: rgba(255,255,255,.82);
+    }
+    .video-placeholder b{ color:#fff; }
+
+    /* Final CTA */
+    .final{
+      margin-top: 22px;
+      border-radius: calc(var(--r) + 10px);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      background:
+        radial-gradient(900px 420px at 25% 0%, rgba(255,122,0,.18), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),
+        linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35));
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 3.5vw, 50px);
+      position:relative;
+    }
+    .final .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,122,0,.30);
+      background: rgba(255,122,0,.10);
+      color: #ffd6b3;
+      font-weight:900;
+      width:fit-content;
+      margin-bottom: 16px;
+    }
+    .final h2{
+      margin:0 0 10px;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height:1.08;
+      letter-spacing:-.5px;
+    }
+    .final p{
+      margin:0 0 18px;
+      color: rgba(255,255,255,.86);
+      max-width: 92ch;
+      line-height:1.65;
+    }
+    .final-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+      align-items:stretch;
+      margin-top: 18px;
+    }
+    .final-panel{
+      border-radius: var(--r);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.22);
+      padding: 18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .final-panel::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(520px 160px at 18% 0%, rgba(255,122,0,.16), transparent 60%);
+      pointer-events:none;
+    }
+    .final-panel > *{ position:relative; }
+    .final-price{
+      font-size: 46px;
+      font-weight: 1000;
+      letter-spacing: -1px;
+      margin: 0;
+      color:#fff;
+    }
+    .final-price span{
+      color: var(--accent2);
+    }
+    .final-note{
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    .final-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+    .call{
+      display:flex; gap:10px; align-items:center;
+      padding: 14px;
+      border-radius: var(--r);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      margin-top: 10px;
+    }
+    .call a{
+      font-weight:950;
+      color: var(--accent2);
+      letter-spacing:.4px;
+      font-size: 18px;
+      text-decoration:none;
+    }
+    .call small{ display:block; color: var(--muted); font-weight:650; margin-top: 2px; }
+
+    /* Sticky Mobile Bar */
+    .sticky{
+      position:fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 60;
+      display:none;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,10,12,.82);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 70px rgba(0,0,0,.55);
+    }
+    .sticky .mini{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width: 0;
+    }
+    .sticky .mini b{ font-size: 14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .sticky .mini span{ font-size: 12px; color: var(--muted); }
+    .sticky .btn{ padding: 12px 14px; font-size: 14px; }
+
+    /* Footer */
+    .footer{
+      margin-top: 18px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      text-align:center;
+      padding: 12px 0 30px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-inner{ grid-template-columns: 1fr; min-height: unset; }
+      .final-grid{ grid-template-columns: 1fr; }
+      .card{ grid-column: span 12; }
+    }
+    @media (max-width: 680px){
+      .wrap{ width:calc(100% - 28px); padding-bottom: 120px; }
+      .topbar-inner{ width:calc(100% - 28px); }
+      .pill{ font-size: 13px; }
+      .hero p{ font-size: 16px; }
+      .sticky{ display:flex; }
+    }
+
+    /* Smooth anchor */
+    html { scroll-behavior: smooth; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior:auto !important; transition:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="pill">
+        <span class="dot"></span>
+        <span><b style="color:#fff;">Ogni Domenica</b> • Sala Evergreen • Hotel dei Pini</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="#programma" aria-label="Scopri il programma">
+          <!-- icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 3v3m10-3v3M4 8h16M6 12h4m-4 4h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Programma
+        </a>
+        <a class="btn btn-primary" href="tel:3894979731" aria-label="Chiama per prenotare">
+          <!-- icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C11.3 21 3 12.7 3 2a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.24 1L6.6 10.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          Prenota subito
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l2.8 6 6.5.6-4.9 4.3 1.5 6.4L12 16.9 6.1 19.3l1.5-6.4-4.9-4.3 6.5-.6L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            Veglione della Domenica • Musica dal vivo
+          </div>
+
+          <h1>Finalmente il Vostro Veglione, ogni Domenica.</h1>
+          <p>
+            Rino Ciofalo vi aspetta nella <strong>Sala Evergreen</strong> per rivivere la magia della vostra musica.
+            Con la comodità della domenica e l’eleganza che meritate.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#programma">
+              Scopri il programma della domenica
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="tel:3894979731">
+              Chiama ora 389 4979 731
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Riepilogo offerta">
+          <div class="row">
+            <span class="tag">CENA INCLUSA</span>
+            <p class="price">17,50€<small>a persona</small></p>
+          </div>
+          <ul class="list">
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20 7L10.5 16.5 4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              Hotel 4 stelle, parcheggio comodo e ambienti riscaldati
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20 7L10.5 16.5 4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              Musica dal vivo: liscio + successi anni ’60/’70
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20 7L10.5 16.5 4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              Due sale sullo stesso piano: Evergreen + Caraibica
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIDEO (40 sec) - punto giusto -->
+    <section class="video" aria-label="Video presentazione">
+      <div class="video-head">
+        <div class="hint">
+          <span class="dot" style="width:8px;height:8px;"></span>
+          <b style="color:#fff;">Guarda 40 secondi</b> — entra subito nell’atmosfera
+        </div>
+        <a class="btn btn-ghost" href="tel:3894979731">Prenota dopo il video</a>
+      </div>
+
+      <div class="video-body">
+        <!-- OPZIONE A: YouTube/Vimeo (consigliata)
+             Sostituisci VIDEO_ID con il tuo id e tieni start/end se vuoi forzare ~40 sec -->
+        <iframe
+          src="https://player.vimeo.com/video/1142173045?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+          title="Video Veglione della Domenica"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+
+        <!-- OPZIONE B: video mp4 locale (commenta iframe sopra e usa questo)
+        <video controls playsinline preload="metadata" poster="https://example.com/poster.jpg">
+          <source src="https://example.com/video-40s.mp4" type="video/mp4" />
+          Il tuo browser non supporta il video.
+        </video>
+        -->
+      </div>
+    </section>
+
+    <!-- NOSTALGIA -->
+    <section class="section" id="programma">
+      <h2>La colonna sonora della vostra vita, suonata dal suo pioniere.</h2>
+      <p class="sub">
+        Un veglione pensato per chi ama ancora la musica vera: quella che resta.
+      </p>
+      <div class="divider"></div>
+      <div class="quote">
+        <p>
+          “C’è una musica che il tempo non può scalfire. Quella di Peppino Di Capri, di Fred Bongusto,
+          del liscio che faceva battere il cuore. È la vostra musica.
+          E ora, ogni domenica, il Maestro Rino Ciofalo la suona per voi in un veglione esclusivo,
+          creato pensando a chi la sa ancora apprezzare.”
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+  <h2>Menù Cena (inclusa) — qualità Hotel dei Pini</h2>
+  <p class="sub">
+    Una cena completa, curata e servita con calma. (Il menù può variare leggermente in base alla disponibilità.)
+  </p>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-title">
+        <h3>Menù della serata</h3>
+        <span class="menu-date">Vi Dinner • 07/12/2025</span>
+      </div>
+
+      <!-- IMPORTANTISSIMO: mettiamo soft-wrap sul testo per evitare “M E N Ù ...” -->
+      <ul class="menu-items soft-wrap">
+        <li><b>Duetto</b> <span>alla Lido Tocchetti</span></li>
+
+        <li><b>Primi</b> <span>Pennette di grano duro con brunoise di melanzane, pesce spada e mentuccia</span></li>
+
+        <li><b>Primo</b> <span>Risotto allo scoglio</span></li>
+
+        <li><b>Secondo</b> <span>Frittura di pesce del Mediterraneo</span></li>
+
+        <li><b>Contorno</b> <span>Spinaci al burro</span></li>
+
+        <li><b>Dessert</b> <span>Torta “Cortina”</span></li>
+
+        <li><b>Bevande</b> <span>Acqua naturale e frizzante, caffè, bevanda</span></li>
+      </ul>
+
+      <div class="menu-note">
+        Hai esigenze particolari (allergie / intolleranze)? Dillo al momento della prenotazione.
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-title">
+        <h3>Perché piace (davvero)</h3>
+        <span class="menu-date">Comfort</span>
+      </div>
+
+      <ul class="menu-items">
+        <li></span><span>Piatti completi, servizio tranquillo e ambiente elegante</span></li>
+        <li></span><span>Si cena, poi si balla: nessuna fretta, nessuno stress</span></li>
+        <li></span><span>Perfetto per chi vuole una domenica speciale “come una volta”</span></li>
+      </ul>
+
+      <div class="final-actions" style="margin-top:14px;">
+        <a class="btn btn-primary" href="tel:3894979731">Chiamami e prenota</a>
+        <a class="btn btn-ghost" href="#prenota">Vai alla prenotazione</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ESPERIENZA -->
+    <section class="section">
+      <h2>Una serata come piace a voi. Comoda, elegante e senza pensieri.</h2>
+      <p class="sub">
+        Non una semplice “serata”: un’esperienza curata, con la qualità e il comfort che meritano i veri protagonisti.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M3 21h18M5 21V8l7-5 7 5v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 21v-8h6v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>L’eleganza di un Hotel 4 Stelle</h3>
+          <p>Non una semplice balera, ma la splendida Sala Evergreen: parcheggio comodo, ambienti riscaldati, servizi curati.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18V5a2 2 0 0 1 2-2h6v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 18a3 3 0 1 0 6 0V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M17 16a3 3 0 1 0 6 0V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Il repertorio che amate, dal vivo</h3>
+          <p>Solo le canzoni più belle: vero liscio e intramontabili anni ’60 e ’70. Niente caos. Solo piacere.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M4 11h16M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 11v10M17 11v10M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Il gusto della tradizione, in 4 stelle</h3>
+          <p>Cena inclusa nel prezzo: una proposta culinaria curata, come ci si aspetta da un Hotel dei Pini.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 8v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>La Domenica sera è perfetta</h3>
+          <p>Rientro comodo, traffico minimo, ritmi più tranquilli. E i vostri figli possono venire con voi.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOVITÀ -->
+    <section class="section">
+      <h2>E i vostri figli possono venire con voi.</h2>
+      <p class="sub">
+        Mentre voi vi dedicate al liscio nella <strong>Sala Evergreen</strong>, i ragazzi si divertono nella
+        <strong>Sala Caraibica</strong> proprio di fronte: due sale comunicanti, stesso piano, tutti insieme sotto lo stesso tetto.
+      </p>
+    </section>
+
+    <!-- EMOZIONE -->
+    <section class="section">
+      <h2>Ritrovate gli amici, ritrovate voi stessi.</h2>
+      <div class="quote">
+        <p>
+          “La pista da ballo è il posto dove i ricordi tornano a vivere.
+          È dove un vecchio ritornello può riportarvi indietro di quarant’anni in un istante.
+          Qui non siete solo ‘dei signori che ballano’. Siete i protagonisti della serata.”
+        </p>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final" id="prenota" aria-label="Prenota tavolo">
+      <div class="badge">
+        <span class="dot"></span>
+        Posti limitati • comfort garantito
+      </div>
+
+      <h2>La pista vi aspetta. I ricordi sono pronti a tornare vivaci.</h2>
+      <p>
+        Non lasciate che la domenica sia solo televisione. Indossate i vostri abiti preferiti e tornate a essere
+        i protagonisti della serata. <strong>I posti sono limitati</strong> per garantire spazio e comodità a tutti.
+      </p>
+
+      <div class="final-grid">
+        <div class="final-panel">
+          <p class="final-price"><span>17,50€</span> a persona</p>
+          <div class="final-note">CENA INCLUSA • Sala Evergreen • Hotel dei Pini</div>
+
+          <div class="final-actions">
+            <a class="btn btn-primary" href="tel:3894979731">PRENOTA ORA IL TUO TAVOLO</a>
+            <a class="btn btn-ghost" href="#top">Torna su</a>
+          </div>
+
+          <div class="call">
+            <div style="min-width:0">
+              <div style="font-weight:900; color:#fff;">Per chi preferisce la tradizione:</div>
+              <small>Prenota e conferma subito al telefono</small>
+            </div>
+            <div style="margin-left:auto; text-align:right">
+              <a href="tel:3894979731">389 4979 731</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="final-panel">
+          <h3 style="margin:0 0 10px; font-size:18px; letter-spacing:-.2px;">Cosa succede quando chiamate?</h3>
+          <ul class="list" style="font-size:14px;">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10.5 16.5 4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vi confermano il tavolo e l’orario</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10.5 16.5 4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vi danno indicazioni su parcheggio e sala</li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10.5 16.5 4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Zero stress: arrivate e vi godete la serata</li>
+          </ul>
+
+          <div style="margin-top:14px; color:var(--muted); font-size:13px;">
+            Consiglio: chiamate adesso, così bloccate i posti migliori.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © Hotel dei Pini • Sala Evergreen • Prenotazioni: 389 4979 731
+    </div>
+  </main>
+
+  <!-- Sticky mobile bar -->
+  <div class="sticky" role="dialog" aria-label="Prenota veloce">
+    <div class="mini">
+      <b>Veglione della Domenica</b>
+      <span>17,50€ • Cena inclusa</span>
+    </div>
+    <a class="btn btn-primary" href="tel:3894979731">Chiama</a>
+  </div>
+</body>
+</html>
